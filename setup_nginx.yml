@@ -1,0 +1,10 @@
+---
+- name: Configure Nginx service
+  hosts: web_servers
+  become: yes
+  tasks:
+    - name: Ensure Nginx is enabled and started
+      systemd:
+        name: nginx
+        enabled: yes
+        state: started
